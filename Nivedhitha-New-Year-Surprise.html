@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#21152f">
+<title>A Little Surprise for Nivedhitha ✨</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; overflow-x: hidden;
+    display: grid; place-items: center; padding: 28px 16px;
+    color: #fff8fc; font-family: "Trebuchet MS", Arial, sans-serif;
+    background:
+      radial-gradient(ellipse at 15% 15%, rgba(255,177,208,.20), transparent 32%),
+      radial-gradient(ellipse at 85% 80%, rgba(174,145,255,.19), transparent 35%),
+      linear-gradient(145deg, #17152d, #33203f 55%, #4b2948);
+  }
+  .stars, .stars::before, .stars::after {
+    position: fixed; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(2px 2px at 12% 22%, #fff 98%, transparent),
+      radial-gradient(2px 2px at 78% 16%, #ffd6e7 98%, transparent),
+      radial-gradient(1.5px 1.5px at 65% 72%, #fff 98%, transparent),
+      radial-gradient(2px 2px at 28% 82%, #ffe6f0 98%, transparent),
+      radial-gradient(1.5px 1.5px at 91% 48%, #fff 98%, transparent),
+      radial-gradient(1px 1px at 46% 34%, #fff 98%, transparent);
+    opacity: .8; animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  .stars::before, .stars::after { content: ""; transform: translate(20px, 10px); opacity: .5; animation-delay: 1.5s; }
+  @keyframes twinkle { from { opacity: .35; } to { opacity: .95; } }
+  .card {
+    position: relative; width: min(100%, 620px); padding: 42px 28px;
+    text-align: center; border: 1px solid rgba(255,255,255,.22);
+    border-radius: 30px; background: rgba(255,255,255,.09);
+    box-shadow: 0 24px 80px rgba(10,5,25,.35);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    animation: appear .8s ease both;
+  }
+  @keyframes appear { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: none; } }
+  .eyebrow { color: #ffd5e5; letter-spacing: 3px; font-size: .72rem; text-transform: uppercase; }
+  h1 { margin: 18px 0 12px; font-family: Georgia, serif; font-size: clamp(2.4rem, 9vw, 4.2rem); line-height: 1.08; color: #ffe0ed; }
+  .intro { color: #e9dce9; line-height: 1.8; font-size: 1.05rem; }
+  .tiny { color: #cbbbd3; font-size: .9rem; }
+  button {
+    margin-top: 24px; padding: 15px 25px; border: 0; border-radius: 999px;
+    color: #44223a; background: linear-gradient(100deg, #ffd0e2, #f5b9d8);
+    font-size: 1rem; font-weight: 700; cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255,174,210,.2);
+    transition: transform .2s, box-shadow .2s;
+  }
+  button:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(255,174,210,.3); }
+  button:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+  .decor { font-size: 2rem; letter-spacing: 8px; }
+  #message { display: none; animation: reveal .9s ease both; }
+  #message.show { display: block; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  .divider { width: 70px; height: 2px; margin: 24px auto; background: linear-gradient(90deg, transparent, #ffc5dd, transparent); }
+  .message-text { color: #f5eaf2; line-height: 1.95; font-size: 1.04rem; }
+  .signature { margin-top: 26px; color: #ffd2e4; font-family: Georgia, serif; font-size: 1.5rem; }
+  .floating-heart {
+    position: fixed; bottom: -30px; font-size: 18px; opacity: .7;
+    animation: floatUp 7s linear infinite; pointer-events: none;
+  }
+  @keyframes floatUp { to { transform: translateY(-110vh) rotate(25deg); opacity: 0; } }
+  footer { margin-top: 30px; color: #c8b8ce; font-size: .78rem; }
+  @media (max-width: 480px) { .card { padding: 34px 20px; } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<main class="card">
+  <div class="decor" aria-hidden="true">✦ ☾ ✦</div>
+  <div class="eyebrow">A tiny New Year surprise</div>
+  <section id="welcome">
+    <h1>Hey, Nivedhitha!<br>♡</h1>
+    <p class="intro">Before the new year begins,<br>I made a little something just for you.</p>
+    <p class="tiny">No rush... take your time ✨</p>
+    <button id="openButton" type="button">Open your surprise 💌</button>
+  </section>
+
+  <section id="message" aria-live="polite">
+    <h1>Happy New Year<br>2027! ✨</h1>
+    <div class="divider"></div>
+    <p class="message-text">
+      I hope this year brings you lots of happiness,<br>
+      exciting opportunities, peaceful days,<br>
+      and countless reasons to smile.<br><br>
+      May your little dreams grow into big achievements,<br>
+      and may every new day bring something beautiful.
+    </p>
+    <div class="divider"></div>
+    <div class="decor" aria-hidden="true">🌷 💗 🌷</div>
+    <p class="signature">With love and best wishes,<br>Sreelal ❤️</p>
+  </section>
+  <footer>Made with a little extra care ♡</footer>
+</main>
+<script>
+  const openButton = document.getElementById("openButton");
+  const welcome = document.getElementById("welcome");
+  const message = document.getElementById("message");
+
+  openButton.addEventListener("click", () => {
+    welcome.style.display = "none";
+    message.classList.add("show");
+    document.title = "Happy New Year, Nivedhitha! 💗";
+    for (let i = 0; i < 14; i++) {
+      const heart = document.createElement("span");
+      heart.className = "floating-heart";
+      heart.textContent = ["♡", "♥", "✦", "✨"][i % 4];
+      heart.style.left = (Math.random() * 100) + "vw";
+      heart.style.animationDelay = (Math.random() * 3) + "s";
+      heart.style.animationDuration = (5 + Math.random() * 4) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 10000);
+    }
+  });
+</script>
+</body>
+</html>
